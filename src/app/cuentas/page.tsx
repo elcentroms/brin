@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import Nav from "@/components/Nav";
 import { addAccount, seedAccounts, signOut } from "./actions";
 
 const TYPES = ["activo", "pasivo", "patrimonio", "ingreso", "gasto"] as const;
@@ -12,6 +13,7 @@ export default async function CuentasPage() {
 
   return (
     <>
+      <Nav />
       <div className="row">
         <h1>Plan de cuentas</h1>
         <form action={signOut}>
