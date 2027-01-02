@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { fmt } from "@/lib/format";
 
@@ -10,6 +11,7 @@ type L = {
 };
 
 const MES = /^\d{4}-\d{2}$/;
+const cvar = (v: string) => ({ "--c": v }) as CSSProperties;
 
 function mesActual() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Havana" }).format(new Date()).slice(0, 7);
@@ -111,14 +113,14 @@ export default async function ResultadosPage({
       </div>
 
       <div className="card">
-        <h2 style={{ marginTop: 0 }}><span className="dot" style={{ ["--c" as string]: "var(--c-ingreso)" }} />Ingresos</h2>
+        <h2 style={{ marginTop: 0 }}><span className="dot" style={cvar("var(--c-ingreso)")} />Ingresos</h2>
         {ingresos.length === 0 && <p className="muted">Sin ingresos este mes.</p>}
         {ingresos.map((x) => (
           <div key={x.code} className="row"><span>{x.code} {x.name}</span><span>{fmt(x.amount)}</span></div>
         ))}
         <div className="row total"><span>Total ingresos</span><span>{fmt(totIng)}</span></div>
 
-        <h2><span className="dot" style={{ ["--c" as string]: "var(--c-gasto)" }} />Gastos</h2>
+        <h2><span className="dot" style={cvar("var(--c-gasto)")} />Gastos</h2>
         {gastos.length === 0 && <p className="muted">Sin gastos este mes.</p>}
         {gastos.map((x) => (
           <div key={x.code} className="row"><span>{x.code} {x.name}</span><span>{fmt(x.amount)}</span></div>
@@ -139,7 +141,7 @@ export default async function ResultadosPage({
         </div>
       )}
       {[...serie].reverse().map((s) => (
-        <Link key={s.k} href={`/resultados?mes=${s.k}`} className={`card linkcard ${s.k === sel ? "acct" : ""}`} style={s.k === sel ? { ["--c" as string]: "var(--brand)" } : undefined}>
+        <Link key={s.k} href={`/resultados?mes=${s.k}`} className={`card linkcard ${s.k === sel ? "acct" : ""}`} style={s.k === sel ? cvar("var(--brand)") : undefined}>
           <div className="row">
             <strong>{nombre(s.k)}</strong>
             <strong className={cls(s.res)}>{fmt(s.res)}</strong>
