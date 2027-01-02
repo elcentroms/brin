@@ -14,4 +14,6 @@ Stack: Next.js (App Router) + Supabase (Postgres y Auth) + Vercel.
 - [x] Paso 2: registro de asientos
 - [x] Rediseño visual: tema oscuro/claro, cristal, barra inferior, PWA
 - [x] Paso 3: libro mayor por cuenta y balance de comprobacion
-- [ ] Paso 4: despliegue en Vercel
+- [x] Anular y editar asientos (ejecutar supabase/paso-4-anular-editar.sql)
+- [x] Filtro por fechas en el libro mayor
+- [x] Despliegue en Vercel

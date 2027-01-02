@@ -267,3 +267,12 @@ button.icon-btn {
 
 a.linkcard { color: var(--text); text-decoration: none; }
 a.linkcard:active { transform: translateY(1px); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.actions > .btn, .actions > button { flex: 1; }
+.struck { text-decoration: line-through; opacity: 0.6; }
+.filters label { display: block; font-size: 0.82rem; color: var(--muted); margin: 0 0 4px 2px; }
+.filters .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.chip { padding: 7px 13px; border-radius: 999px; font-size: 0.85rem; text-decoration: none; color: var(--text); background: var(--glass-strong); border: 1px solid var(--line); }
+.chip.active { color: var(--brand); border-color: var(--brand); }

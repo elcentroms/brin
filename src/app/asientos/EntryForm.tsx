@@ -1,20 +1,43 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { createEntry } from "./actions";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { createEntry, updateEntry } from "./actions";
 
 type Account = { id: string; code: string; name: string };
 type Line = { account_id: string; debit: string; credit: string };
+type Initial = {
+  date: string;
+  description: string;
+  currency: string;
+  rate: number;
+  lines: { account_id: string; debit: number; credit: number }[];
+};
 
 const emptyLine = (): Line => ({ account_id: "", debit: "", credit: "" });
 const today = () => new Date().toISOString().slice(0, 10);
+const str = (n: number) => (n > 0 ? String(n) : "");
 
-export default function EntryForm({ accounts }: { accounts: Account[] }) {
-  const [date, setDate] = useState(today());
-  const [description, setDescription] = useState("");
-  const [currency, setCurrency] = useState("CUP");
-  const [rate, setRate] = useState("1");
-  const [lines, setLines] = useState<Line[]>([emptyLine(), emptyLine()]);
+export default function EntryForm({
+  accounts,
+  entryId,
+  initial,
+}: {
+  accounts: Account[];
+  entryId?: string;
+  initial?: Initial;
+}) {
+  const router = useRouter();
+  const [date, setDate] = useState(initial?.date ?? today());
+  const [description, setDescription] = useState(initial?.description ?? "");
+  const [currency, setCurrency] = useState(initial?.currency ?? "CUP");
+  const [rate, setRate] = useState(String(initial?.rate ?? 1));
+  const [lines, setLines] = useState<Line[]>(
+    initial
+      ? initial.lines.map((l) => ({ account_id: l.account_id, debit: str(l.debit), credit: str(l.credit) }))
+      : [emptyLine(), emptyLine()]
+  );
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
 
@@ -26,22 +49,27 @@ export default function EntryForm({ accounts }: { accounts: Account[] }) {
   function setLine(i: number, patch: Partial<Line>) {
     setLines((prev) => prev.map((l, idx) => (idx === i ? { ...l, ...patch } : l)));
   }
+  function removeLine(i: number) {
+    setLines((prev) => (prev.length > 2 ? prev.filter((_, idx) => idx !== i) : prev));
+  }
 
   function submit() {
     setError("");
+    const payload = {
+      date,
+      description,
+      currency,
+      rate: num(rate) || 1,
+      lines: lines.map((l) => ({ account_id: l.account_id, debit: num(l.debit), credit: num(l.credit) })),
+    };
     start(async () => {
-      const res = await createEntry({
-        date,
-        description,
-        currency,
-        rate: num(rate) || 1,
-        lines: lines.map((l) => ({
-          account_id: l.account_id,
-          debit: num(l.debit),
-          credit: num(l.credit),
-        })),
-      });
+      const res = entryId ? await updateEntry(entryId, payload) : await createEntry(payload);
       if (res.error) return setError(res.error);
+      if (entryId) {
+        router.push("/asientos");
+        router.refresh();
+        return;
+      }
       setDescription("");
       setLines([emptyLine(), emptyLine()]);
     });
@@ -76,6 +104,9 @@ export default function EntryForm({ accounts }: { accounts: Account[] }) {
             <input inputMode="decimal" placeholder="Debe" value={l.debit} onChange={(e) => setLine(i, { debit: e.target.value, credit: "" })} />
             <input inputMode="decimal" placeholder="Haber" value={l.credit} onChange={(e) => setLine(i, { credit: e.target.value, debit: "" })} />
           </div>
+          {lines.length > 2 && (
+            <button type="button" className="secondary" onClick={() => removeLine(i)}>Quitar linea</button>
+          )}
         </div>
       ))}
 
@@ -85,7 +116,10 @@ export default function EntryForm({ accounts }: { accounts: Account[] }) {
         Debe {totalDebit.toFixed(2)} | Haber {totalCredit.toFixed(2)} {balanced ? "- Cuadrado" : "- Descuadrado"}
       </p>
       {error && <p className="error">{error}</p>}
-      <button disabled={pending || !balanced} onClick={submit}>Guardar asiento</button>
+      <button disabled={pending || !balanced} onClick={submit}>
+        {entryId ? "Guardar cambios" : "Guardar asiento"}
+      </button>
+      {entryId && <Link href="/asientos" className="btn secondary">Cancelar</Link>}
     </div>
   );
 }
