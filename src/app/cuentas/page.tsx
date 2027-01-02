@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { TYPE_LABELS } from "@/lib/format";
 import { addAccount, seedAccounts, signOut } from "./actions";
@@ -38,7 +39,8 @@ export default async function CuentasPage() {
             {list.map((a) => (
               <div key={a.id} className="card acct row" style={{ justifyContent: "flex-start" }}>
                 <span className="code">{a.code}</span>
-                <span>{a.name}</span>
+                <span style={{ flex: 1 }}>{a.name}</span>
+                <Link href={`/mayor/${a.id}`}>Ver mayor</Link>
               </div>
             ))}
           </section>

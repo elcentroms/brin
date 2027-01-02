@@ -33,6 +33,16 @@ const items = [
     ),
   },
   {
+    href: "/mayor",
+    label: "Mayor",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" {...ICON}>
+        <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
+        <path d="M4 19V5M9 8h6M9 12h6" />
+      </svg>
+    ),
+  },
+  {
     href: "/asientos",
     label: "Asientos",
     icon: (
