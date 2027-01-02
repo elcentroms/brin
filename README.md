@@ -13,5 +13,5 @@ Stack: Next.js (App Router) + Supabase (Postgres y Auth) + Vercel.
 - [x] Paso 1: base, login, plan de cuentas
 - [x] Paso 2: registro de asientos
 - [x] Rediseño visual: tema oscuro/claro, cristal, barra inferior, PWA
-- [ ] Paso 3: libro mayor y balance de comprobacion
+- [x] Paso 3: libro mayor por cuenta y balance de comprobacion
 - [ ] Paso 4: despliegue en Vercel

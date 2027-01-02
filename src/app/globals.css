@@ -264,3 +264,6 @@ button.icon-btn {
 @media (prefers-reduced-motion: reduce) {
   button, .btn { transition: none; }
 }
+
+a.linkcard { color: var(--text); text-decoration: none; }
+a.linkcard:active { transform: translateY(1px); }
