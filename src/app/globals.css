@@ -220,7 +220,7 @@ button.icon-btn {
   align-items: center;
   gap: 3px;
   padding: 9px 4px 8px;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 600;
   text-decoration: none;
   color: var(--muted);
@@ -276,3 +276,5 @@ a.linkcard:active { transform: translateY(1px); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .chip { padding: 7px 13px; border-radius: 999px; font-size: 0.85rem; text-decoration: none; color: var(--text); background: var(--glass-strong); border: 1px solid var(--line); }
 .chip.active { color: var(--brand); border-color: var(--brand); }
+
+.total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; font-weight: 700; }

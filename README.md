@@ -16,4 +16,5 @@ Stack: Next.js (App Router) + Supabase (Postgres y Auth) + Vercel.
 - [x] Paso 3: libro mayor por cuenta y balance de comprobacion
 - [x] Anular y editar asientos (ejecutar supabase/paso-4-anular-editar.sql)
 - [x] Filtro por fechas en el libro mayor
+- [x] Estado de resultados mensual
 - [x] Despliegue en Vercel

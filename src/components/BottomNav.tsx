@@ -52,6 +52,17 @@ const items = [
       </svg>
     ),
   },
+  {
+    href: "/resultados",
+    label: "Resultados",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" {...ICON}>
+        <path d="M4 20V4" />
+        <path d="M4 20h16" />
+        <path d="m8 15 4-4 3 3 5-6" />
+      </svg>
+    ),
+  },
 ];
 
 export default function BottomNav() {
