@@ -1,0 +1,64 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const ICON = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+};
+
+const items = [
+  {
+    href: "/",
+    label: "Inicio",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" {...ICON}>
+        <path d="M3 11.5 12 4l9 7.5" />
+        <path d="M5 10v10h14V10" />
+      </svg>
+    ),
+  },
+  {
+    href: "/cuentas",
+    label: "Cuentas",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" {...ICON}>
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <path d="M3 10h18M9 10v10" />
+      </svg>
+    ),
+  },
+  {
+    href: "/asientos",
+    label: "Asientos",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" {...ICON}>
+        <path d="M6 3h9l4 4v14H6z" />
+        <path d="M14 3v5h5M9 13h6M9 17h6" />
+      </svg>
+    ),
+  },
+];
+
+export default function BottomNav() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/login")) return null;
+
+  return (
+    <nav className="bottom-nav" aria-label="Navegacion principal">
+      {items.map((it) => {
+        const active = it.href === "/" ? pathname === "/" : pathname.startsWith(it.href);
+        return (
+          <Link key={it.href} href={it.href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>
+            {it.icon}
+            <span>{it.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
