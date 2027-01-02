@@ -79,9 +79,9 @@ export default function EntryForm({ accounts }: { accounts: Account[] }) {
         </div>
       ))}
 
-      <button type="button" className="secondary" onClick={() => setLines([...lines, emptyLine()])}>+ Agregar linea</button>
+      <button type="button" className="secondary" onClick={() => setLines([...lines, emptyLine()])}>Agregar linea</button>
 
-      <p style={{ color: balanced ? "green" : "var(--muted)" }}>
+      <p style={{ color: balanced ? "var(--ok)" : "var(--muted)" }}>
         Debe {totalDebit.toFixed(2)} | Haber {totalCredit.toFixed(2)} {balanced ? "- Cuadrado" : "- Descuadrado"}
       </p>
       {error && <p className="error">{error}</p>}

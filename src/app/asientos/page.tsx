@@ -1,5 +1,4 @@
 import { createClient } from "@/lib/supabase/server";
-import Nav from "@/components/Nav";
 import EntryForm from "./EntryForm";
 
 type Entry = {
@@ -32,7 +31,6 @@ export default async function AsientosPage() {
 
   return (
     <>
-      <Nav />
       <h1>Asientos</h1>
       <EntryForm accounts={accounts ?? []} />
 

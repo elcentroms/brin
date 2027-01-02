@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import Nav from "@/components/Nav";
+import { TYPE_LABELS } from "@/lib/format";
 import { addAccount, seedAccounts, signOut } from "./actions";
 
 const TYPES = ["activo", "pasivo", "patrimonio", "ingreso", "gasto"] as const;
@@ -13,11 +13,10 @@ export default async function CuentasPage() {
 
   return (
     <>
-      <Nav />
       <div className="row">
         <h1>Plan de cuentas</h1>
         <form action={signOut}>
-          <button className="secondary" style={{ width: "auto" }}>Salir</button>
+          <button className="secondary btn-inline">Salir</button>
         </form>
       </div>
 
@@ -34,12 +33,12 @@ export default async function CuentasPage() {
         const list = accounts?.filter((a) => a.type === t) ?? [];
         if (!list.length) return null;
         return (
-          <section key={t}>
-            <h2>{t}</h2>
+          <section key={t} data-type={t}>
+            <h2><span className="dot" />{TYPE_LABELS[t]}</h2>
             {list.map((a) => (
-              <div key={a.id} className="card row">
-                <span>{a.code}</span>
-                <span style={{ flex: 1, marginLeft: 12 }}>{a.name}</span>
+              <div key={a.id} className="card acct row" style={{ justifyContent: "flex-start" }}>
+                <span className="code">{a.code}</span>
+                <span>{a.name}</span>
               </div>
             ))}
           </section>
@@ -55,7 +54,7 @@ export default async function CuentasPage() {
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
-        <button>Agregar</button>
+        <button>Agregar cuenta</button>
       </form>
     </>
   );

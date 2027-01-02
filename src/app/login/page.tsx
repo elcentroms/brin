@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import Logo from "@/components/Logo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -26,13 +27,15 @@ export default function LoginPage() {
     if (mode === "up" && !data.session) {
       return setInfo("Cuenta creada. Revisa tu correo para confirmarla y luego inicia sesion.");
     }
-    router.replace("/cuentas");
+    router.replace("/");
     router.refresh();
   }
 
   return (
-    <>
-      <h1>Brin</h1>
+    <div className="login">
+      <Logo size={64} />
+      <h1>Bienvenido a Brin</h1>
+      <p className="muted">Entra para llevar tu contabilidad al dia.</p>
       <div className="card">
         <input type="email" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input type="password" placeholder="Contrasena (min. 6)" value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -41,6 +44,6 @@ export default function LoginPage() {
         {error && <p className="error">{error}</p>}
         {info && <p>{info}</p>}
       </div>
-    </>
+    </div>
   );
 }
